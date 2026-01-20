@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <title>AR Fake 3D LP3I</title>
+  <title>AR Video LP3I</title>
 
   <!-- A-Frame -->
   <script src="https://aframe.io/releases/1.2.0/aframe.min.js"></script>
@@ -11,64 +11,40 @@
   <script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js/aframe/build/aframe-ar.js"></script>
 </head>
 
-<body style="margin:0; overflow:hidden;">
+<body style="margin: 0; overflow: hidden;">
   <a-scene
     embedded
     arjs="sourceType: webcam; debugUIEnabled: false;"
     renderer="antialias: true; alpha: true;"
   >
 
-    <!-- LOAD ASSET -->
+    <!-- ASSETS -->
     <a-assets>
-      <img id="lp3iImage" src="lp3i.jpg">
+      <video
+        id="lp3iVideo"
+        src="lp3i.mp4"
+        loop
+        playsinline
+        webkit-playsinline
+        crossorigin="anonymous">
+      </video>
     </a-assets>
 
-    <!-- MARKER -->
-    <a-marker preset="hiro">
+    <!-- MARKER LP3I -->
+    <a-marker
+      type="pattern"
+      url="lp3i-marker.patt"
+      id="lp3iMarker"
+    >
 
-      <!-- BAYANGAN (DEPTH EFFECT) -->
+      <!-- VIDEO PLANE -->
       <a-plane
-        width="3.2"
-        height="1.7"
-        position="0 0.45 -0.05"
-        rotation="-90 0 0"
-        material="color: #000; opacity: 0.25">
-      </a-plane>
-
-      <!-- FOTO GEDUNG (FAKE 3D UTAMA) -->
-      <a-plane
-        src="#lp3iImage"
+        src="#lp3iVideo"
         width="3"
-        height="1.5"
+        height="1.7"
         position="0 0.8 0"
-        rotation="-65 0 0"
-        material="shader: flat;"
-        animation="property: position; 
-                   to: 0 0.85 0; 
-                   dir: alternate; 
-                   dur: 1800; 
-                   loop: true">
+        rotation="-65 0 0">
       </a-plane>
-
-      <!-- TEKS JUDUL -->
-      <a-text
-        value="Politeknik LP3I Bandung"
-        position="0 1.7 0"
-        rotation="-65 0 0"
-        align="center"
-        color="yellow"
-        width="6">
-      </a-text>
-
-      <!-- TEKS SUB -->
-      <a-text
-        value="AR Campus Tour (Prototype)"
-        position="0 1.45 0"
-        rotation="-65 0 0"
-        align="center"
-        color="white"
-        width="5">
-      </a-text>
 
     </a-marker>
 
@@ -76,5 +52,21 @@
     <a-entity camera></a-entity>
 
   </a-scene>
+
+  <!-- CONTROL VIDEO -->
+  <script>
+    const marker = document.querySelector('#lp3iMarker');
+    const video = document.querySelector('#lp3iVideo');
+
+    marker.addEventListener('markerFound', () => {
+      video.play();
+    });
+
+    marker.addEventListener('markerLost', () => {
+      video.pause();
+      video.currentTime = 0;
+    });
+  </script>
+
 </body>
 </html>
